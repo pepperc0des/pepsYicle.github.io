@@ -54,12 +54,9 @@ const FILES = {
   "work-playing-cards": "projects/PlayingCards/Playing_Cards_Printed.jpg",
   "work-ubiq": "projects/Ubiq/ubiqapp_logo.png",
   "work-sharks-minnows": "projects/SharksAndMinnows/sharksminnows_icon_01.png",
-  "work-sharks-minnows-1":
-    "projects/SharksAndMinnows/sharksminnows_thumbnail_01.png",
-  "work-sharks-minnows-2":
-    "projects/SharksAndMinnows/sharksminnows_thumbnail_02.png",
-  "work-sharks-minnows-3":
-    "projects/SharksAndMinnows/sharksminnows_icon_02.png",
+  "work-sharks-minnows-1": "projects/SharksAndMinnows/03_arena_from_above.jpg",
+  "work-sharks-minnows-2": "projects/SharksAndMinnows/04_reef_kelp_ruins.jpg",
+  "work-sharks-minnows-3": "projects/SharksAndMinnows/06_spin_to_win.jpg",
   "work-noz": "projects/Noz/Noz_Product_7.jpg",
   "work-noz-1": "projects/Noz/noz_storefront.jpg",
   "work-noz-2": "projects/Noz/noz_about_us.jpg",
