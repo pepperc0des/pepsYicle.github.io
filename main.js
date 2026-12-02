@@ -156,6 +156,8 @@ const adoptSections = (breed) => [
   ],
 ];
 
+/* d = discipline(s). One ("Marketing") or a list (["UX/UI Design", "Marketing"]).
+   The first one is shown on the project's card; the Work page filter matches any of them. */
 const WORK = [
   {
     t: "British Shorthair Adopt Ad",
@@ -189,7 +191,7 @@ const WORK = [
   },
   {
     t: "Isometric Room",
-    d: "Illustration",
+    d: ["Illustration", "3D Design"],
     y: 2024,
     r: "Illustration",
     c: ["#34791B", "#1A1A1A", "#EDEDED"],
@@ -221,7 +223,7 @@ const WORK = [
 
   {
     t: "Sky High Diner Menu",
-    d: "Graphic Design",
+    d: ["Graphic Design", "3D Design"],
     y: 2025,
     r: "Graphic design, 3D illustration",
     c: ["#0A715C", "#EDEDED", "#229B36"],
@@ -256,7 +258,7 @@ const WORK = [
   },
   {
     t: "Rock Paper Scissors",
-    d: "Graphic Design",
+    d: ["Graphic Design", "UX/UI Design"],
     y: "2025",
     r: "Graphic design, UX/UI",
     c: ["#34791B", "#1A1A1A", "#EDEDED"],
@@ -330,7 +332,7 @@ const WORK = [
   },
   {
     t: "Ubiq",
-    d: "UX/UI Design",
+    d: ["UX/UI Design", "Product Design", "Marketing", "Social Media"],
     y: 2025,
     r: "UX/UI design, Marketing, Product Design",
     c: ["#0A715C", "#EDEDED", "#229B36"],
@@ -371,7 +373,7 @@ const WORK = [
   },
   {
     t: "Sharks & Minnows",
-    d: "Game Design",
+    d: ["Game Design", "3D Design", "UX/UI Design"],
     y: "2026",
     r: "Game design, 3D modeling, UX/UI design",
     c: ["#0A715C", "#EDEDED", "#229B36"],
@@ -407,7 +409,7 @@ const WORK = [
   },
   {
     t: "Nöz",
-    d: "Marketing",
+    d: ["Marketing", "Social Media"],
     y: 2026,
     r: "Digital marketing, eCommerce, Brand strategy",
     c: ["#335530", "#FFFEF4", "#EEB33A"],
@@ -453,7 +455,7 @@ const WORK = [
   },
   {
     t: "NYU Social Media Coordinator",
-    d: "Marketing",
+    d: ["Social Media", "Marketing"],
     y: 2026,
     r: "Social media coordinator, Camera operator, Content creation",
     c: ["#0A715C", "#EDEDED", "#229B36"],
@@ -501,7 +503,7 @@ const WORK = [
   },
   {
     t: "Labubu Journal",
-    d: "UX/UI Design",
+    d: ["UX/UI Design", "Product Design"],
     y: 2026,
     r: "UX/UI design, Product Design",
     c: ["#0A715C", "#EDEDED", "#229B36"],
@@ -576,6 +578,8 @@ const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 const app = $("#app");
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+const disciplines = (work) => [].concat(work.d);
 
 const slug = (work) =>
   work.t
@@ -837,24 +841,28 @@ const thumb = (w) =>
     : cover(w);
 
 function workPage() {
-  const categories = ["All", ...new Set(WORK.map((w) => w.d))];
+  const categories = ["All", ...new Set(WORK.flatMap(disciplines))];
+  if (!categories.includes(activeFilter)) activeFilter = "All";
   const projects = WORK.filter(
-    (w) => activeFilter === "All" || w.d === activeFilter,
+    (w) => activeFilter === "All" || disciplines(w).includes(activeFilter),
   );
+  // On a filtered tab, label each card with that tab's discipline; on "All", its main one.
+  const cardLabel = (w) =>
+    activeFilter === "All" ? disciplines(w)[0] : activeFilter;
   const featured = projects.filter((w) => w.big);
   const more = projects.filter((w) => !w.big);
 
   const miniCard = (w) => `<a class="mini" href="#/work/${slug(w)}">
       <div class="tile">${cover(w)}</div>
       <h3>${w.t}</h3>
-      <p class="meta">${w.d}, ${w.y}</p>
+      <p class="meta">${cardLabel(w)}, ${w.y}</p>
     </a>`;
 
   app.innerHTML = `
     ${sprigHTML()}
     <div class="page-h">
       <h2>Selected work</h2>
-      <p class="page-sub">Scroll sideways through projects across brand, digital, photo, motion and print.</p>
+      <p class="page-sub">Scroll sideways through projects across graphic, UX/UI, 3D and game design, illustration, marketing and social media.</p>
     </div>
     <div class="tabs" role="group" aria-label="Filter by discipline">
       ${categories
@@ -873,7 +881,7 @@ function workPage() {
           (w) => `<a class="hcard" href="#/work/${slug(w)}">
             <div class="tile">${thumb(w)}</div>
             <h3>${w.t}</h3>
-            <p class="meta">${w.d}, ${w.y}</p>
+            <p class="meta">${cardLabel(w)}, ${w.y}</p>
           </a>`,
         )
         .join("")}
@@ -1092,7 +1100,7 @@ function projectPage(projectSlug) {
       <a class="back" href="#/work">Back to work</a>
       <h1 class="ptitle">${work.t}</h1>
       <div class="pmeta">
-        <div><span>Discipline</span>${work.d}</div>
+        <div><span>Discipline</span>${disciplines(work).join(", ")}</div>
         <div><span>Year</span>${work.y}</div>
         <div><span>Role</span>${work.r}</div>
       </div>
