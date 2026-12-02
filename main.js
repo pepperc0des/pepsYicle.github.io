@@ -330,9 +330,9 @@ const WORK = [
   },
   {
     t: "Ubiq",
-    d: "UX/UI Design, Marketing, Product Design",
+    d: "UX/UI Design",
     y: 2025,
-    r: "UX/UI design, Marketing",
+    r: "UX/UI design, Marketing, Product Design",
     c: ["#0A715C", "#EDEDED", "#229B36"],
     k: 7,
     big: true,
@@ -373,7 +373,7 @@ const WORK = [
     t: "Sharks & Minnows",
     d: "Game Design",
     y: "2026",
-    r: "Game design, 3D modeling, UI design",
+    r: "Game design, 3D modeling, UX/UI design",
     c: ["#0A715C", "#EDEDED", "#229B36"],
     k: 8,
     big: true,
@@ -501,9 +501,9 @@ const WORK = [
   },
   {
     t: "Labubu Journal",
-    d: "UX/UI Design, Product Design",
+    d: "UX/UI Design",
     y: 2026,
-    r: "UX/UI design",
+    r: "UX/UI design, Product Design",
     c: ["#0A715C", "#EDEDED", "#229B36"],
     k: 11,
     figma:
